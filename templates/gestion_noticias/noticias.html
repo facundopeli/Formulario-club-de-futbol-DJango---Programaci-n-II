@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Real Norte-Inscripcion{% endblock %}
+
+{% block navegation %}
+  <li class="nav-item">
+    <a class="btn btn-outline-light" href="{% url 'gestion_inscripcion:inscripcion' %}">INSCRIPCION</a>
+  </li>
+  <li class="nav-item">
+    <a class="btn btn-outline-light" href="{% url 'gestion_noticias:noticias' %}">NOTICIAS</a>
+  </li>
+  
+{% endblock %}
+
+{% block content %}
+  <div style="background-color: #F0EADA">
+    <h1 class="text-center mb-4 text-black">NOTICIAS</h1>
+  
+  </div>
+{% endblock %}

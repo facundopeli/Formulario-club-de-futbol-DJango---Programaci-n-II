@@ -1,0 +1,155 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Real Norte{% endblock %}
+
+{% block navegation %}
+
+  <li class="nav-item">
+    <a class="btn btn-outline-light" href="{% url 'gestion_inscripcion:inscripcion' %}">INSCRIPCION</a>
+  </li>
+
+  <li class="nav-item dropdown">
+    <a class=" nav-link dropdown-toggle btn-outline-light" href="{% url 'gestion_noticias:noticias' %}" role="button" data-bs-toggle="dropdown" aria-expanded="false">NOTICIAS</a>
+    <ul class="dropdown-menu">
+      <li><a class="dropdown-item" href="{% url 'gestion_noticias:torneos' %}">Torneos</a></li>
+      <li><a class="dropdown-item" href="{% url 'gestion_noticias:partidos' %}">Partidos</a></li>
+      <li><a class="dropdown-item" href="{% url 'gestion_noticias:noticias_inscripcion' %}">Inscripciones</a></li>
+    </ul>
+  </li>
+{% endblock %}
+
+{% block content %}
+  <h1 class="text-center mb-4" style="color: #30405A;;">Bienvenido al club de futbol</h1>
+  <div class="container">
+<div id="miCarousel" class="carousel slide" data-bs-ride="carousel">
+
+    <!-- Indicadores (opcionales) -->
+    <div class="carousel-indicators">
+        <button type="button" data-bs-target="#miCarousel" data-bs-slide-to="0" class="active"></button>
+        <button type="button" data-bs-target="#miCarousel" data-bs-slide-to="1"></button>
+        <button type="button" data-bs-target="#miCarousel" data-bs-slide-to="2"></button>
+    </div>
+
+    <!-- Slides -->
+    <div class="carousel-inner">
+
+        <!-- SLIDE 1 -->
+        <div class="carousel-item active" data-bs-interval="3000">
+            <img src="{% static 'img/REALNORTEESTADIO.png' %} " class="d-block w-100" alt="Slide 1" style="height: 400px; width:auto;">
+            <div class="carousel-caption">
+                <h3>Estadio Nortico</h3>
+                <p>2001-2006.</p>
+            </div>
+        </div>
+
+        <!-- SLIDE 2 -->
+        <div class="carousel-item" data-bs-interval="3000">
+            <img src="{% static 'img/NENESJUGANDO.png'%}" class="d-block w-100" alt="Slide 2" style="height: 400px; width:auto;">
+            <div class="carousel-caption">
+                <h3 style="color: black;">Ligas</h3>
+                <p style="color: black;">Torneo Apertura-Clausura</p>
+            </div>
+        </div>
+
+        <!-- SLIDE 3 -->
+        <div class="carousel-item" data-bs-interval="3000">
+            <img src="{% static 'img/CAMISTEAREALNORTE.png'%}" class="d-block w-100" alt="Slide 3" style="height: 400px; width:auto;">
+            <div class="carousel-caption">
+                <h3>Nuestra Camistea</h3>
+                <p>Patrocinador PUMA</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Controles (flechas) -->
+    <button class="carousel-control-prev" type="button" data-bs-target="#miCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+    </button>
+
+    <button class="carousel-control-next" type="button" data-bs-target="#miCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+    </button>
+
+</div>
+</div>
+  <div class="container">
+  <h1 class="fw-bold" style="color: #30405A;">El Club Social y Deportivo "Real Norte"</h1>
+  <p class="container " style="color:black">
+   nació mucho antes de tener un nombre o un escudo. Nació en 1997, en el corazón de nuestro barrio, en la vieja "Plaza Sarmiento", donde un grupo de amigos se juntaba cada tarde a jugar con una pelota gastada y dos montones de buzos como arcos.
+
+Lo que empezó como la pasión de esos vecinos, se convirtió en una promesa: crear un lugar donde los chicos y chicas del barrio pudieran crecer, hacer amigos y aprender los valores del deporte. Con rifas, festivales y el esfuerzo de las primeras familias, se compraron las primeras camisetas —un rojo vibrante que se convirtió en nuestro emblema— y se alquiló aquel primer terreno baldío que, con palas y sudor, transformamos en nuestra primera cancha.
+
+Hoy, más de treinta años después, "Los Leones" somos un pilar de la comunidad. Aquella cancha de tierra es ahora un complejo modesto pero lleno de vida, con césped cuidado, vestuarios y un pequeño salón que es nuestro segundo hogar.
+
+Contamos con más de 200 jugadores y jugadoras distribuidos en todas las categorías, desde "Pulgas" hasta el equipo de Primera que compite en la liga local. Pero nuestra filosofía sigue siendo la misma de aquella plaza: formamos personas antes que jugadores. Creemos en el esfuerzo, el compañerismo y el respeto por el rival.
+
+Somos más que fútbol. Somos el lugar de encuentro del barrio, un espacio de contención y una gran familia que te recibe con las puertas abiertas. Te invitamos a ser parte de esta historia.
+  </p>
+</div>
+<div class="bg">
+<div class="container py-5">
+    <div class="row g-4">
+
+        <!-- CARD (GENÉRICA) -->
+        <div class="col-md-4">
+            <div class="card card-club">
+
+                <img src="{% static 'img/cardPartido.png'%}" class="card-img-top" alt="Imagen">
+
+                <div class="card-body">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="categoria">Real Norte</span>
+                        <span class="fecha">Fecha</span>
+                    </div>
+
+                    <h5 class="card-title fw-bold">Partidos</h5>
+                </div>
+
+                <a href="{% url 'gestion_noticias:partidos' %}" class="leer-mas">Leer más</a>
+
+            </div>
+        </div>
+
+        <!-- PODÉS DUPLICAR ESTE BLOQUE PARA MÁS CARDS -->
+        <div class="col-md-4">
+            <div class="card card-club">
+
+                <img src="{% static 'img/inscripcion.jpg'%}" class="card-img-top" alt="Imagen">
+
+                <div class="card-body">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="categoria">Real Norte</span>
+                        <span class="fecha">Fecha</span>
+                    </div>
+
+                    <h5 class="card-title fw-bold">Inscripciones</h5>
+                </div>
+
+                <a href="{% url 'gestion_inscripcion:inscripcion' %}" class="leer-mas">Leer más</a>
+
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card card-club">
+
+                <img src="{% static 'img/PIBESLEVANTANDOCOPA.png'%}" class="card-img-top" alt="Imagen">
+
+                <div class="card-body">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="categoria">Real Norte</span>
+                        <span class="fecha">Fecha</span>
+                    </div>
+
+                    <h5 class="card-title fw-bold">CAMPEONES 2024</h5>
+                </div>
+
+                <a href="#" class="leer-mas">Leer más</a>
+
+            </div>
+        </div>
+        
+    </div>
+</div>
+</div> 
+{% endblock %}

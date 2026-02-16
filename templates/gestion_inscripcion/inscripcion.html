@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Real Norte-Inscripcion{% endblock %}
+
+{% block navegation %}
+  
+  <li class="nav-item">
+    <a class="btn btn-outline-light" href="{% url 'gestion_inscripcion:inscripcion' %}">INSCRIPCION</a>
+  </li>
+  <li class="nav-item dropdown">
+    <a class=" nav-link dropdown-toggle btn-outline-light" href="{% url 'gestion_noticias:noticias' %}" role="button" data-bs-toggle="dropdown" aria-expanded="false">NOTICIAS</a>
+    <ul class="dropdown-menu">
+      <li><a class="dropdown-item" href="{% url 'gestion_noticias:torneos' %}">Torneos</a></li>
+      <li><a class="dropdown-item" href="{% url 'gestion_noticias:partidos' %}">Partidos</a></li>
+      <li><a class="dropdown-item" href="{% url 'gestion_noticias:noticias_inscripcion' %}">Inscripciones</a></li>
+    </ul>
+  </li>
+{% endblock %}
+
+{% block content %}
+  <div class="container" style="color: black; background-color: #F0EADA;">  
+  <h1 class="text-center mb-4 text-ligth">Bienvenido al formulario de Inscripcion</h1>
+  <h2> Como Inscribirse</h2>
+  
+  <p class="text-black">
+    A continuacion se le mostrara los diferentes planes con sus respectivos precios y horarios. 
+  </p>
+  <p class="text-black">ACLARACION: El pago se hace de manera presencial en el Club.</p>
+  <p>Modos de Pago:</p>
+  <p>Efectivo</p>
+  <p>Transferencia</p>
+  <p>Tarjeta</p>
+
+
+  <div class="row">
+    <div class="col-sm-4">
+      <div class="panel-body">
+      <h3> INFANTIL </h3>
+      <h3>5 a 8 años</h3>
+      <p>Dias: Lunes a Viernes</p>
+      <p>Precio: $12500</p>
+      <p>Horario: 17.00pm - 20.30pm </p>
+      <p>Objetivos: Enfoque en psicomotricidad, juegos y primeros contactos con la pelota.</p>
+      <a class="btn btn-outline-light w-100" style="background-color: #30405A;" href="{% url 'gestion_inscripcion:formulario1' %}">Inscribirse</a>
+      </div>
+    </div>
+    <div class="col-sm-4">
+      <h3>PRE-JUVENIL</h3>
+      <h3>9 a 12 años</h3>
+      <p>Dias: Lunes a Viernes</p>
+      <p>Precio: $15000</p>
+      <p>Horario: 17.00pm - 20.30pm</p>
+      <p>Objetivos: Desarrollo de fundamentos, técnica básica y compañerismo.
+      </p>
+      <a class="btn btn-outline-light w-100" style="background-color: #30405A;"  href="{% url 'gestion_inscripcion:formulario2' %}">Inscribirse</a>
+    </div>
+    <div class="col-sm-4">
+      <h3>JUVENIL</h3>
+      <h3>13 a 16 años</h3>
+      <p>Dias: Lunes a Viernes</p>
+      <p>Precio: $18000</p>
+      <p>Horario: 18.00pm - 21.00pm </p>
+      <p>Objetivos: Introducción a la táctica, juego en equipo y primeras competencias</p>
+      <a class="btn btn-outline-light w-100" style="background-color: #30405A;"   href="{% url 'gestion_inscripcion:formulario3' %}">Inscribirse</a>
+    </div>
+  </div>
+</div>
+</div>
+
+
+{% endblock %}

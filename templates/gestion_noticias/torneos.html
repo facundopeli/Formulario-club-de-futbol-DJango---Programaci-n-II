@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Real Norte-Inscripcion{% endblock %}
+
+{% block navegation %}
+  <li class="nav-item">
+    <a class="btn btn-outline-light" href="{% url 'gestion_inscripcion:inscripcion' %}">INSCRIPCION</a>
+  </li>
+ <li class="nav-item dropdown">
+    <a class=" nav-link dropdown-toggle btn-outline-light" href="{% url 'gestion_noticias:noticias' %}" role="button" data-bs-toggle="dropdown" aria-expanded="false">NOTICIAS</a>
+    <ul class="dropdown-menu">
+      <li><a class="dropdown-item" href="{% url 'gestion_noticias:torneos' %}">Torneos</a></li>
+      <li><a class="dropdown-item" href="{% url 'gestion_noticias:partidos' %}">Partidos</a></li>
+      <li><a class="dropdown-item" href="{% url 'gestion_noticias:noticias_inscripcion' %}">Inscripciones</a></li>
+    </ul>
+  </li>
+  
+{% endblock %}
+
+{% block content %}
+<div style="background-color: #F0EADA">
+    <h1 class="text-center mb-4 text-black">Torneos</h1>
+    <p class="container">Mantenete informado sobre las actividades, eventos y torneos más recientes. En esta sección publicaremos resultados, fechas importantes, anuncios oficiales y todo lo relacionado al crecimiento deportivo del club.</p>
+<div class="container">
+    <div id="miCarousel" class="carousel slide" data-bs-ride="carousel">
+
+    <!-- Indicadores (opcionales) -->
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#miCarousel" data-bs-slide-to="0" class="active"></button>
+            <button type="button" data-bs-target="#miCarousel" data-bs-slide-to="1"></button>
+        </div>
+
+    <!-- Slides -->
+        <div class="carousel-inner">
+
+        <!-- SLIDE 1 -->
+            <div class="carousel-item active" data-bs-interval="3000">
+                <img src="{% static 'img/Torneos1.png' %} " class="d-block w-100" alt="Slide 1" style="height: 400px; width:auto;">
+                <div class="carousel-caption">
+                    <h3>Título 1</h3>
+                    <p>Descripción corta del slide 1.</p>
+                </div>
+            </div>
+
+        <!-- SLIDE 2 -->
+            <div class="carousel-item" data-bs-interval="3000">
+                <img src="{% static 'img/Torneos2.png'%}" class="d-block w-100" alt="Slide 2" style="height: 400px; width:auto;">
+                <div class="carousel-caption">
+                    <h3>Título 2</h3>
+                    <p>Descripción corta del slide 2.</p>
+                </div>
+            </div>
+    </div>
+</div>
+
+<h1 class="text-center mb-4 text-black">Campeones del Torneo de Verano 2024</h1>
+<div class="container">
+    <div id="miCarousel" class="carousel slide" data-bs-ride="carousel">
+
+    <!-- Indicadores (opcionales) -->
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#miCarousel" data-bs-slide-to="0" class="active"></button>
+            <button type="button" data-bs-target="#miCarousel" data-bs-slide-to="1"></button>
+        </div>
+
+    <!-- Slides -->
+        <div class="carousel-inner">
+
+        <!-- SLIDE 1 -->
+            <div class="carousel-item active" data-bs-interval="3000">
+                <img src="{% static 'img/PIBESLEVANTANDOCOPA.png' %} " class="d-block w-100" alt="Slide 1" style="height: 400px; width:auto;">
+            </div>
+
+        <!-- SLIDE 2 -->
+            <div class="carousel-item" data-bs-interval="3000">
+                <img src="{% static 'img/JUGANDOREALNORTE.png'%}" class="d-block w-100" alt="Slide 2" style="height: 400px; width:auto;">
+            </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <div class="conteiner" style="color: black;">
+    <h1 class="text-center mb-4 text-black">FORMULARIO</h1>
+    <div class="container">
+        <h1><strong>  {{ tipo }}</strong> </h1>
+        Precio De la inscripcion
+        <strong> $ {{ precio }}</strong>
+        
+        <form method="post">
+            {% csrf_token %} 
+            {{form.as_p}}
+        <button type="submit">Enviar</button></form>
+    </div>
+    </div>
+{% endblock %}

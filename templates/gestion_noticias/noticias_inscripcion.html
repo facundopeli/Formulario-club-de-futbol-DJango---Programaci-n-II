@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Real Norte-Inscripcion{% endblock %}
+
+{% block navegation %}
+  <li class="nav-item">
+    <a class="btn btn-outline-light" href="{% url 'gestion_inscripcion:inscripcion' %}">INSCRIPCION</a>
+  </li>
+  <li class="nav-item dropdown">
+    <a class=" nav-link dropdown-toggle btn-outline-light" href="{% url 'gestion_noticias:noticias' %}" role="button" data-bs-toggle="dropdown" aria-expanded="false">NOTICIAS</a>
+    <ul class="dropdown-menu">
+      <li><a class="dropdown-item" href="{% url 'gestion_noticias:torneos' %}">Torneos</a></li>
+      <li><a class="dropdown-item" href="{% url 'gestion_noticias:partidos' %}">Partidos</a></li>
+      <li><a class="dropdown-item" href="{% url 'gestion_noticias:noticias_inscripcion' %}">Inscripciones</a></li>
+    </ul>
+  </li>
+{% endblock %}
+
+{% block content %}
+  <div style="background-color: #F0EADA">
+    <h1 class="text-center mb-4 text-black">Inscripciones abiertas para el 2026</h1>
+    <p class="text-center"> Apartir del 10 de diciembre del 2025 estaran abiertas las inscripciones para el Club
+        NO TE PIERDAS LA OPORTUNIDAD DE BRILLAR EN LA CANCHA.
+    </p>
+  </div>
+{% endblock %}

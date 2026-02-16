@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}Real Norte-Inscripcion{% endblock %}
+
+{% block navegation %}
+  <li class="nav-item">
+    <a class="btn btn-outline-light" href="{% url 'gestion_inscripcion:inscripcion' %}">INSCRIPCION</a>
+  </li>
+  <li class="nav-item dropdown">
+    <a class=" nav-link dropdown-toggle btn-outline-light" href="{% url 'gestion_noticias:noticias' %}" role="button" data-bs-toggle="dropdown" aria-expanded="false">NOTICIAS</a>
+    <ul class="dropdown-menu">
+      <li><a class="dropdown-item" href="{% url 'gestion_noticias:torneos' %}">Torneos</a></li>
+      <li><a class="dropdown-item" href="{% url 'gestion_noticias:partidos' %}">Partidos</a></li>
+      <li><a class="dropdown-item" href="{% url 'gestion_noticias:noticias_inscripcion' %}">Inscripciones</a></li>
+    </ul>
+  </li>
+  
+{% endblock %}
+
+{% block content %}
+  <div style="background-color: #F0EADA">
+    <h1 class="text-center mb-4 text-black">Partidos</h1>
+    <h2 class="container">JUVENILES </h2>
+    <style>
+    .fixture-box {
+        background-color: #F0EADA;   /* Fondo */
+        border: 2px solid #000;      /* Bordes negros */
+        border-radius: 12px;
+    }
+
+    .fixture-divider {
+        border-color: #000 !important;
+        opacity: 0.4;
+    }
+</style>
+
+<div class="container my-3">
+    {% for f,p in partidos %}
+    <div class="fixture-box p-3">
+    
+        <!-- Encabezado -->
+        <p class="conteiner-fluid">
+            <h2>FECHA {{ f }}</h2>
+        </p>
+    
+        <div class="d-flex justify-content-between align-items-center mb-1">
+            <div class="fw-bold text-uppercase small">
+                Metropolitana B
+            </div>
+            <div>
+                <i class="bi bi-bell"></i>
+            </div>
+        </div>
+
+        <hr class="fixture-divider my-2">
+
+        <!-- Cuerpo -->
+        <div class="d-flex justify-content-between align-items-center">
+
+            <!-- Hora -->
+            <div class="text-center fw-bold me-3">
+                {{ p.fechahora }}
+            </div>
+
+            <!-- Equipo local -->
+            <div class="d-flex align-items-center">
+                <img src="{{ p.equipolocal.logo.url}}" width="40" class="me-2">
+                <span class="fw-semibold">{{ p.equipolocal.nombre }}</span>
+            </div>
+            
+            <!-- Guion -->
+            <div class="fw-bold fs-4 mx-3">-</div>
+
+            <!-- Equipo visitante -->
+            <div class="d-flex align-items-center">
+                <span class="fw-semibold me-2">{{ p.equipovisitante.nombre }}</span>
+                <img src="{{ p.equipovisitante.logo.url }}" width="40">
+            </div>
+
+        </div>
+
+        <hr class="fixture-divider my-3">
+        <p class="text fw-bold me-3">{{ p.lugar }}</p>
+        <!-- Pie -->
+        <div class="text-center small text-uppercase">
+            Metropolitana B
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}
